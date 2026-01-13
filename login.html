@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KisaanSetu - Login & Signup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --primary-green: #2E8B57;
+            --dark-green: #1F6B45;
+            --light-green: #3CB371;
+            --lighter-green: #90EE90;
+            --background-green: #F8FFF8;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #FFFFFF;
+            --grey-light: #f5f5f5;
+            --grey-medium: #e0e0e0;
+            --grey-dark: #9e9e9e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--primary-green);
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .auth-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-left h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .auth-left p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .auth-left ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .auth-left ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-left ul li i {
+            margin-right: 10px;
+            color: var(--lighter-green);
+        }
+
+        .auth-right {
+            flex: 1;
+            padding: 50px;
+            background: var(--grey-light);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--grey-medium);
+        }
+
+        .auth-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary-green);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--grey-medium);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+        }
+
+        .form-footer a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--grey-medium);
+        }
+
+        .user-type {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-type.active {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .user-type:not(.active):hover {
+            background: var(--grey-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 30px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .auth-left, .auth-right {
+                padding: 30px;
+            }
+            
+            .auth-left {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-tractor logo-icon"></i>
+                <span class="logo-text">KisaanSetu</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="auth-container">
+                <!-- Left Side - Info -->
+                <div class="auth-left">
+                    <h2>Join KisaanSetu Today</h2>
+                    <p>Connect directly with buyers or sellers, access fair credit, and grow your agricultural business with our innovative platform.</p>
+                    
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Direct farmer-buyer connections</li>
+                        <li><i class="fas fa-check-circle"></i> AI-based credit scoring</li>
+                        <li><i class="fas fa-check-circle"></i> Secure blockchain payments</li>
+                        <li><i class="fas fa-check-circle"></i> Microloans for farmers</li>
+                        <li><i class="fas fa-check-circle"></i> Sustainability rewards</li>
+                    </ul>
+                    
+                    <p>Whether you're a farmer looking to sell your produce or a buyer seeking quality agricultural products, KisaanSetu provides the perfect platform for you.</p>
+                </div>
+                
+                <!-- Right Side - Forms -->
+                <div class="auth-right">
+                    <!-- Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="signup">Sign Up</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form class="auth-form active" id="loginForm">
+                        <!-- User Type Selector for Login -->
+                        <div class="user-type-selector">
+                            <div class="user-type active" data-type="buyer">I'm a Buyer</div>
+                            <div class="user-type" data-type="seller">I'm a Seller</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn">Login to Your Account</button>
+                        
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" id="switchToSignup">Sign up here</a></p>
+                        </div>
+                    </form>
+                    
+                    <!-- Signup Form -->
+                    <form class="auth-form" id="signupForm">
+                        <!-- User Type Selector for Signup -->
+                        <div class="user-type-selector">
+                            <div class="user-type active" data-type="buyer">I'm a Buyer</div>
+                            <div class="user-type" data-type="seller">I'm a Seller</div>
+                        </div>
+                        
+                        <!-- Common Fields -->
+                        <div class="form-group">
+                            <label for="signupName">Your Name</label>
+                            <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                        </div>
+                        
+                        <!-- Seller-Specific Fields -->
+                        <div id="sellerFields" style="display: none;">
+                            <div class="form-group">
+                                <label for="aadharNumber">Aadhar Card Number</label>
+                                <input type="text" id="aadharNumber" class="form-control" placeholder="Enter 12-digit Aadhar number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bankAccount">Bank Account Number</label>
+                                <input type="text" id="bankAccount" class="form-control" placeholder="Enter your bank account number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ifscCode">IFSC Code</label>
+                                <input type="text" id="ifscCode" class="form-control" placeholder="Enter IFSC code" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="branchAddress">Branch Address</label>
+                                <textarea id="branchAddress" class="form-control" placeholder="Enter your bank branch address" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="createAccountBtn" class="btn">Create Your Account</button>
+                        
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>KisaanSetu</h3>
+                    <p>Connecting farmers directly to buyers through technology, promoting sustainable agriculture and fair trade.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Direct Marketplace</a></li>
+                        <li><a href="#">Credit Scoring</a></li>
+                        <li><a href="#">Microloans</a></li>
+                        <li><a href="#">Sustainability Rewards</a></li>
+                        <li><a href="#">Voice Assistant</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 KisaanSetu. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User data storage (in a real app, this would be a database)
+        const users = {
+            buyers: [
+                {
+                    email: "rahul.sharma@example.com",
+                    password: "password123",
+                    name: "Rahul Sharma",
+                    type: "buyer"
+                }
+            ],
+            sellers: [
+                {
+                    email: "rajesh.kumar@example.com",
+                    password: "password123",
+                    name: "Rajesh Kumar",
+                    type: "seller",
+                    aadhar: "123456789012",
+                    bankAccount: "98765432109876",
+                    ifsc: "HDFC0001234",
+                    branchAddress: "Green Valley, Nashik District, Maharashtra"
+                }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding form
+                    forms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === `${targetTab}Form`) {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Switch between login and signup links
+            document.getElementById('switchToSignup').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="signup"]').click();
+            });
+            
+            document.getElementById('switchToLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+            });
+            
+            // User type switching for both forms
+            const userTypes = document.querySelectorAll('.user-type');
+            const sellerFields = document.getElementById('sellerFields');
+            
+            userTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    // Remove active class from all user types in the same form
+                    const parentForm = this.closest('.auth-form');
+                    parentForm.querySelectorAll('.user-type').forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked type
+                    this.classList.add('active');
+                    
+                    // Show/hide seller fields based on selection
+                    if (this.getAttribute('data-type') === 'seller') {
+                        sellerFields.style.display = 'block';
+                    } else {
+                        sellerFields.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Form submission - Login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userType = this.querySelector('.user-type.active').getAttribute('data-type');
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // Authenticate user
+                const authenticated = authenticateUser(email, password, userType);
+                
+                if (authenticated) {
+                    // Store user session (in a real app, this would be a proper session/token)
+                    localStorage.setItem('currentUser', JSON.stringify({
+                        email: email,
+                        type: userType,
+                        name: authenticated.name
+                    }));
+                    
+                    // Redirect to appropriate dashboard
+                    redirectToDashboard(userType);
+                } else {
+                    alert('Invalid email or password. Please try again.');
+                }
+            });
+            
+            // Form submission - Signup
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userType = this.querySelector('.user-type.active').getAttribute('data-type');
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                
+                // Check if user already exists
+                if (userExists(email)) {
+                    alert('An account with this email already exists. Please login instead.');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    email: email,
+                    password: password,
+                    name: name,
+                    type: userType
+                };
+                
+                // Add seller-specific fields if applicable
+                if (userType === 'seller') {
+                    newUser.aadhar = document.getElementById('aadharNumber').value;
+                    newUser.bankAccount = document.getElementById('bankAccount').value;
+                    newUser.ifsc = document.getElementById('ifscCode').value;
+                    newUser.branchAddress = document.getElementById('branchAddress').value;
+                    
+                    // Validate seller fields
+                    if (!newUser.aadhar || !newUser.bankAccount || !newUser.ifsc || !newUser.branchAddress) {
+                        alert('Please fill all seller-specific fields.');
+                        return;
+                    }
+                }
+                
+                // Add user to storage
+                if (userType === 'buyer') {
+                    users.buyers.push(newUser);
+                } else {
+                    users.sellers.push(newUser);
+                }
+                
+                // Store user session
+                localStorage.setItem('currentUser', JSON.stringify({
+                    email: email,
+                    type: userType,
+                    name: name
+                }));
+                
+                // Show success message and redirect
+                alert(`Account created successfully! Welcome to KisaanSetu, ${name}!`);
+                
+                // Redirect to appropriate dashboard
+                redirectToDashboard(userType);
+                
+                // Reset form
+                this.reset();
+                sellerFields.style.display = 'none';
+                document.querySelector('#signupForm .user-type[data-type="buyer"]').click();
+            });
+
+            // Quick redirect: if user clicks the Create Account button, go to buyer dashboard
+            const createBtn = document.getElementById('createAccountBtn');
+            if (createBtn) {
+                createBtn.addEventListener('click', function(e) {
+                    // Navigate to buyer dashboard immediately on click
+                    window.location.href = 'buyerdashboard.html';
+                });
+            }
+        });
+
+        // Authentication function
+        function authenticateUser(email, password, userType) {
+            const userList = userType === 'buyer' ? users.buyers : users.sellers;
+            const user = userList.find(u => u.email === email && u.password === password);
+            return user || null;
+        }
+
+        // Check if user exists
+        function userExists(email) {
+            return users.buyers.some(u => u.email === email) || 
+                   users.sellers.some(u => u.email === email);
+        }
+
+        // Redirect to appropriate dashboard
+        function redirectToDashboard(userType) {
+            if (userType === 'buyer') {
+                window.location.href = 'buyerdashboard.html';
+            } else {
+                window.location.href = 'sellerdashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>
